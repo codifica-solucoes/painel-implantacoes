@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de implantações · acompanhamento de marcos, prazos e adoção</title>
+  <meta name="description" content="Painel para acompanhar implantações de software por marco, prazo, adoção e risco, com alerta de projeto atrasado. Projeto de portfólio com dados fictícios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tema.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+  <nav class="lado" aria-label="Navegação">
+    <p class="lado__marca"><span class="lado__logo" aria-hidden="true">PI</span>Painel de implantações</p>
+    <ul>
+      <li><a href="#carteira-titulo" aria-current="page">Carteira</a></li>
+      <li><a href="#alertas">Pedem ação <span class="lado__cont" id="lado-alertas"></span></a></li>
+      <li><a href="#regras-titulo">Cálculo da situação</a></li>
+    </ul>
+    <p class="lado__rodape">Dados fictícios para demonstração</p>
+  </nav>
+  <div class="app__corpo">
+
+  <header class="topo">
+    <div class="topo__titulo">
+      <h1>Painel de implantações</h1>
+      <p class="topo__data">Situação em <time id="hoje"></time>. Carteira fictícia, criada para demonstração.</p>
+    </div>
+    <dl class="numeros" id="numeros" aria-label="Resumo da carteira"></dl>
+  </header>
+
+  <main id="conteudo">
+    <section class="alertas" id="alertas" aria-labelledby="alertas-titulo" hidden>
+      <h2 id="alertas-titulo"></h2>
+      <ul id="alertas-lista"></ul>
+    </section>
+
+    <section aria-labelledby="carteira-titulo">
+      <div class="barra">
+        <h2 id="carteira-titulo">Implantações</h2>
+        <form class="filtros" id="filtros" role="search" onsubmit="return false">
+          <label class="campo campo--busca">
+            <span>Buscar</span>
+            <input type="search" id="f-busca" placeholder="Cliente ou código" autocomplete="off">
+          </label>
+          <label class="campo">
+            <span>Situação</span>
+            <select id="f-situacao">
+              <option value="">Todas</option>
+              <option value="risco">Em risco</option>
+              <option value="atencao">Atenção</option>
+              <option value="prazo">No prazo</option>
+            </select>
+          </label>
+          <label class="campo">
+            <span>Responsável</span>
+            <select id="f-responsavel"><option value="">Todos</option></select>
+          </label>
+          <label class="campo">
+            <span>País</span>
+            <select id="f-pais"><option value="">Todos</option></select>
+          </label>
+        </form>
+        <div class="acoes">
+          <div class="alternar" role="group" aria-label="Forma de exibir">
+            <button type="button" data-visao="lista" aria-pressed="true">Lista</button>
+            <button type="button" data-visao="cronograma" aria-pressed="false">Cronograma</button>
+          </div>
+          <button type="button" class="botao-texto" id="exportar">Exportar CSV</button>
+        </div>
+      </div>
+
+      <p class="contagem" id="contagem" aria-live="polite"></p>
+
+      <div id="visao-lista">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th scope="col">Cliente</th>
+              <th scope="col">Responsável</th>
+              <th scope="col">Marcos</th>
+              <th scope="col">Próximo marco</th>
+              <th scope="col" class="num">Adoção</th>
+              <th scope="col">Situação</th>
+            </tr>
+          </thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+
+      <div id="visao-cronograma" hidden>
+        <div class="crono" id="crono"></div>
+        <p class="legenda">
+          <span class="legenda__item"><i class="leg leg--feito"></i>Marco concluído</span>
+          <span class="legenda__item"><i class="leg leg--aberto"></i>Marco previsto</span>
+          <span class="legenda__item"><i class="leg leg--atrasado"></i>Marco atrasado</span>
+          <span class="legenda__item"><i class="leg leg--hoje"></i>Hoje</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="regras" aria-labelledby="regras-titulo">
+      <h2 id="regras-titulo">Cálculo da situação</h2>
+      <ul>
+        <li><strong>Atraso:</strong> o próximo marco em aberto passou da data prevista. Até 5 dias soma 1 ponto, de 6 a 14 dias soma 2, acima de 14 soma 3.</li>
+        <li><strong>Chamado crítico aberto:</strong> soma 2 pontos.</li>
+        <li><strong>Adoção depois do go-live:</strong> abaixo de 60% dos usuários contratados soma 2 pontos, abaixo de 80% soma 1.</li>
+        <li><strong>Resultado:</strong> 0 ponto fica no prazo, 1 ou 2 pontos pedem atenção, 3 ou mais é risco.</li>
+      </ul>
+    </section>
+  </main>
+
+  </div>
+  </div>
+
+  <dialog class="detalhe" id="detalhe" aria-labelledby="detalhe-titulo">
+    <div class="detalhe__corpo" id="detalhe-corpo"></div>
+  </dialog>
+
+  <footer class="rodape">
+    <p>Projeto de portfólio de <a href="https://github.com/codifica-solucoes">Stephanny</a>. Clientes, pessoas e números são inventados. HTML, CSS e JavaScript, sem dependências.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
